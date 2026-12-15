@@ -13,7 +13,7 @@ against libraries people already ship.
 
 ## The kit
 
-36 vectors in 10 categories. An adapter is one line in and one line out, so any implementation can
+37 vectors in 10 categories. An adapter is one line in and one line out, so any implementation can
 be checked in about 40 lines. One case where two outputs are defensible is marked disputed and shows
 both. The results table is generated from real runs, and CI fails when it goes stale.
 
@@ -32,7 +32,7 @@ Found by reading the code, not by the vectors:
 - [adhan-js](https://github.com/batoulapps/adhan-js/pull/248): a method's minute adjustments could
   move dhuhr and asr into the same minute while the schedule still reported valid.
 
-Nine defects reported so far, across five upstream projects, one of them merged. Every one is a
+Eight defects reported so far, across five upstream projects, one of them merged. Every one is a
 public issue or pull request with a reproduction.
 
 ## Bidi
@@ -46,7 +46,7 @@ exact path measured: [bidi/RESULTS.md](https://github.com/muradpasha2003/arabic-
 ## harf
 
 The C shaper the vectors were built against: shaping and one line of bidi, no dependencies, no
-malloc, 6,274 bytes of `.text` with `gcc -Os`. It passes 36/36, and so does the independent Python
+malloc, 6,274 bytes of `.text` with `gcc -Os`. It passes 37/37, and so does the independent Python
 arabic-reshaper — which is the point, the vectors are satisfiable. harf is new, it has no users, and
 it exists so the vectors had something to be right against.
 
