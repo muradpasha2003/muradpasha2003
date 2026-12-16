@@ -19,21 +19,26 @@ both. The results table is generated from real runs, and CI fails when it goes s
 
 ## What it found
 
-| Project | Vectors | Defect |
-| --- | --- | --- |
-| soimy/arabic-persian-reshaper, about 416,000 npm downloads a month | 28/36, 29/36 after the fix | alef maksura's final form pointed at a Uighur ligature code point; ZWJ did not join; a mark between lam and alef was dropped. [Issue 12](https://github.com/soimy/arabic-persian-reshaper/issues/12), [fix merged 14 Dec 2026](https://github.com/soimy/arabic-persian-reshaper/pull/13) — the first change to that library since January 2020 |
-| LVGL | 30/36 | U+0621 HAMZA never gets its isolated presentation form, so it draws as a missing glyph in a presentation-forms font. [Issue 11199](https://github.com/lvgl/lvgl/issues/11199) |
-| louy/Javascript-Arabic-Reshaper | 29/36 | ZWJ is not join-causing, so the letters either side stay isolated. [Issue 10](https://github.com/louy/Javascript-Arabic-Reshaper/issues/10) |
+Each line links to the issue or pull request that holds the reproduction.
 
-Found by reading the code, not by the vectors:
+| Project | Defect |
+| --- | --- |
+| [soimy/arabic-persian-reshaper](https://github.com/soimy/arabic-persian-reshaper/issues/12), about 416,000 npm downloads a month | alef maksura's final form pointed at a Uighur ligature code point; ZWJ did not join; a mark between lam and alef was dropped and the alef drawn twice. [Fix for the first, merged 14 Dec 2026](https://github.com/soimy/arabic-persian-reshaper/pull/13), the first change to that library since January 2020; [the other two](https://github.com/soimy/arabic-persian-reshaper/pull/14) take it from 30 to 33 of 37 vectors, the four left over being bidi reordering it does not do |
+| [LVGL](https://github.com/lvgl/lvgl/issues/11199) | U+0621 HAMZA never gets its isolated presentation form, so it draws as a missing glyph in a presentation-forms font |
+| [louy/Javascript-Arabic-Reshaper](https://github.com/louy/Javascript-Arabic-Reshaper/issues/10) | ZWJ is not join-causing, so the letters either side stay isolated |
+| [vectojs](https://github.com/vectojs/vectojs/issues/878) | The same ZWJ gap |
+| [naqqash](https://github.com/anis-marrouchi/naqqash/issues/1) | The same ZWJ gap, and the Farsi letters missing from its table ([pull request 2](https://github.com/anis-marrouchi/naqqash/pull/2)) |
+| [go-arabic-reshaper](https://github.com/ravarage/go-arabic-reshaper/issues/1) | The last letter of a string is forced to its isolated form ([pull request 2](https://github.com/ravarage/go-arabic-reshaper/pull/2)) |
 
-- [python-arabic-reshaper](https://github.com/mpcabd/python-arabic-reshaper/pull/109): KeyError when
-  every ligature is disabled, and [a ligature that starts inside a skipped candidate](https://github.com/mpcabd/python-arabic-reshaper/pull/110).
-- [adhan-js](https://github.com/batoulapps/adhan-js/pull/248): a method's minute adjustments could
-  move dhuhr and asr into the same minute while the schedule still reported valid.
+Found by using the tool, not by the vectors:
 
-Eight defects reported so far, across five upstream projects, one of them merged. Every one is a
-public issue or pull request with a reproduction.
+- [adhan-js](https://github.com/batoulapps/adhan-js/pull/251): a method's minute adjustments could move dhuhr and asr into the same minute while the schedule still reported valid. Merged 16 Dec 2026.
+- [pipx](https://github.com/pypa/pipx/pull/2765): `pipx expose` reported a manual page as available for a second environment while the link already pointed into the first. The maintainer rewrote part of the patch; the thread starts at [issue 2764](https://github.com/pypa/pipx/issues/2764).
+- [sunnah-com/api](https://github.com/sunnah-com/api/pull/4691): `fix_html` dropped every element whose content starts with a child tag, losing the paragraph.
+- [camel_tools](https://github.com/CAMeL-Lab/camel_tools/pull/188): `dediac_ar` leaves the Arabic Extended-A vowel signs in place.
+- [waraqa](https://github.com/ieasybooks/waraqa/issues/12): the Word export writes footnotes as body paragraphs, with no footnotes part and no footnote reference in the document.
+
+Two upstream merges so far: [soimy/arabic-persian-reshaper 13](https://github.com/soimy/arabic-persian-reshaper/pull/13) and [adhan-js 251](https://github.com/batoulapps/adhan-js/pull/251). Everything else above is an open issue or pull request with a reproduction in it, and none of it is counted as a contribution until a maintainer acts on it.
 
 ## Bidi
 
