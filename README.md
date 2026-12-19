@@ -46,9 +46,10 @@ Five upstream merges so far: [soimy/arabic-persian-reshaper 13](https://github.c
 
 Unicode publishes 96,465 conformance cases for the bidi algorithm; 91,610 of them apply to one
 paragraph with no characters removed by rule X9. Compared on resolved embedding levels, ICU 70
-misses 7, bidi-js 1.1.0 misses 0, and python-bidi 0.6.12 on its Python path misses 14,532. A
-mismatch is a disagreement with Unicode's file, not automatically a bug, and the table names the
-exact path measured: [bidi/RESULTS.md](https://github.com/muradpasha2003/arabic-shaping-conformance/blob/main/bidi/RESULTS.md).
+(`libicuuc.so.70`, the build the weekly run pins by running on ubuntu-22.04) misses 7, bidi-js
+1.1.0 misses 0, and python-bidi 0.6.12 on its Python path misses 14,532. A mismatch is a
+disagreement with Unicode's file, not automatically a bug, and the table names the exact path
+measured: [bidi/RESULTS.md](https://github.com/muradpasha2003/arabic-shaping-conformance/blob/main/bidi/RESULTS.md).
 
 ## harf
 
